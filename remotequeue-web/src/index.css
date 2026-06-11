@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface-50 text-gray-900 transition-colors duration-300;
+  }
+  .dark body,
+  body.dark-body {
+    @apply bg-surface-950 text-gray-100;
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+  .dark ::selection {
+    @apply bg-brand-800 text-brand-100;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition-all duration-200 hover:shadow-xl hover:shadow-brand-500/30 hover:brightness-110 active:scale-[0.97];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200/80 bg-white px-6 py-3 text-sm font-semibold text-gray-700 shadow-sm transition-all duration-200 hover:bg-gray-50 hover:border-gray-300 hover:shadow-md active:scale-[0.97]
+    dark:bg-surface-800 dark:border-gray-700/50 dark:text-gray-300 dark:hover:bg-surface-700 dark:hover:border-gray-600;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-500 to-rose-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-red-500/25 transition-all duration-200 hover:shadow-xl hover:brightness-110 active:scale-[0.97];
+  }
+  .card {
+    @apply rounded-2xl border border-gray-200/60 bg-white p-6 shadow-card transition-all duration-200
+    dark:bg-surface-900 dark:border-gray-800/60;
+  }
+  .card-glass {
+    @apply rounded-2xl border border-white/20 bg-white/70 p-6 shadow-card backdrop-blur-xl transition-all duration-200
+    dark:bg-surface-900/70 dark:border-gray-800/40;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-gray-200/80 bg-white px-4 py-3 text-sm outline-none transition-all duration-200 placeholder:text-gray-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10
+    dark:bg-surface-800 dark:border-gray-700/60 dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-brand-500 dark:focus:ring-brand-500/20;
+  }
+  .badge-live {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700
+    dark:bg-emerald-900/30 dark:text-emerald-400;
+  }
+  .badge-brand {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700
+    dark:bg-brand-900/30 dark:text-brand-400;
+  }
+  .page-title {
+    @apply font-display text-3xl font-bold text-gray-900 dark:text-white tracking-tight;
+  }
+  .page-subtitle {
+    @apply mt-1 text-gray-500 dark:text-gray-400;
+  }
+  .section-bg {
+    @apply bg-white dark:bg-surface-900;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-500 via-brand-400 to-accent-400 bg-clip-text text-transparent;
+  }
+  .gradient-border {
+    @apply relative before:absolute before:inset-0 before:rounded-2xl before:p-[1px] before:bg-gradient-to-r before:from-brand-500 before:to-accent-400 before:-z-10;
+  }
+}
